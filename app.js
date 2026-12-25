@@ -217,7 +217,7 @@ function updateNavigationPosition(position) {
   updateNavigationInstruction(selectedRoute, progress.along);
   if (navigationActive && followLocation) map.panTo([point.lat, point.lon], { animate: true, duration: .25 });
   if (remaining < 30 || progress.distance < 18 && remaining < 60) {
-    setStatus('Youâre at the destination.');
+    setStatus('You’re at the destination.');
     goButton.textContent = 'Arrived';
     if (navigationWatchId !== null) navigator.geolocation?.clearWatch(navigationWatchId);
     navigationWatchId = null;
@@ -225,7 +225,7 @@ function updateNavigationPosition(position) {
     return;
   }
   const minutesRemaining = Math.max(1, Math.round((remaining / Math.max(selectedRoute.distance, 1)) * (selectedRoute.duration / 60)));
-  setStatus(`${Math.round(remaining)} m remaining / about ${minutesRemaining} min remaining / GPS accuracy Â±${accuracy} m`);
+  setStatus(`${Math.round(remaining)} m remaining / about ${minutesRemaining} min remaining / GPS accuracy ±${accuracy} m`);
 }
 
 function startNavigation() {
@@ -263,7 +263,7 @@ previewRouteButton.addEventListener('click', () => {
 });
 
 function locationErrorMessage(error) {
-  if (error?.code === 1) return 'Location permission was denied. In macOS, enable Location Services for your browser in System Settings â Privacy & Security â Location Services, then reload this page.';
+  if (error?.code === 1) return 'Location permission was denied. In macOS, enable Location Services for your browser in System Settings → Privacy & Security → Location Services, then reload this page.';
   if (error?.code === 2) return 'Your Mac could not determine a location. Check Wi-Fi/location services and try again near a window.';
   if (error?.code === 3) return 'Location lookup timed out. Try again, or check that this site is running on localhost or HTTPS.';
   return 'Could not get your location. Try again.';
@@ -451,7 +451,7 @@ async function geocode(query) {
   const url = `https://geosearch.planninglabs.nyc/v2/search?size=1&text=${encodeURIComponent(query)}`;
   const places = await fetchJson(url, 'NYC address search', { headers: { Accept: 'application/json' } });
   const feature = places.features?.[0];
-  if (!feature) throw new Error(`Could not find â${query}â.`);
+  if (!feature) throw new Error(`Could not find “${query}”.`);
   const [lon, lat] = feature.geometry.coordinates;
   const point = { lat: Number(lat), lon: Number(lon), label: feature.properties?.label || query };
   geocodeCache.set(query, point);
